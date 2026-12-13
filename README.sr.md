@@ -2,13 +2,13 @@
 
 # Open Source Radar
 
-Pročitajte na: [English](README.md)
+Pročitaj na: [English](README.md)
 
-**Pronađite open source problem na kojem možete početi već danas i naučite kako da ga pretvorite u prihvaćen pull request.**
+**Pronađi open source issue na kojem možeš da počneš već danas i nauči kako da ga pretvoriš u merge-ovan pull request.**
 
-Otvoreni, nedodeljeni problemi pogodni za početnike iz aktivnih open source projekata, razvrstani po jeziku i temi i osvežavani na svakih 12 sati, uz potpun i praktičan vodič za doprinos.
+Otvoreni, nedodeljeni issue-i pogodni za početnike iz aktivnih open source projekata, razvrstani po jeziku i temi i osvežavani na svakih 12 sati, uz potpun i praktičan vodič za doprinos.
 
-[**Pregledajte probleme na sajtu**](https://tanbirramim.github.io/open-source-radar/) &nbsp;|&nbsp; [**Pročitajte vodič**](guide/sr/README.md) &nbsp;|&nbsp; [**Problemi po jeziku**](issues/README.md#by-language) &nbsp;|&nbsp; [**Problemi po temi**](issues/README.md#by-topic) &nbsp;|&nbsp; [**Katalog projekata**](projects/README.md) &nbsp;|&nbsp; [**Skup podataka na Hugging Face-u**](https://huggingface.co/datasets/TanbirRamim/open-source-radar)
+[**Pregledaj issue-e na sajtu**](https://tanbirramim.github.io/open-source-radar/) &nbsp;|&nbsp; [**Pročitaj vodič**](guide/sr/README.md) &nbsp;|&nbsp; [**Issue-i po jeziku**](issues/README.md#by-language) &nbsp;|&nbsp; [**Issue-i po temi**](issues/README.md#by-topic) &nbsp;|&nbsp; [**Katalog projekata**](projects/README.md) &nbsp;|&nbsp; [**Skup podataka na Hugging Face-u**](https://huggingface.co/datasets/TanbirRamim/open-source-radar)
 
 [![Refresh issue data](https://github.com/TanbirRamim/open-source-radar/actions/workflows/refresh.yml/badge.svg)](https://github.com/TanbirRamim/open-source-radar/actions/workflows/refresh.yml)
 [![CI](https://github.com/TanbirRamim/open-source-radar/actions/workflows/ci.yml/badge.svg)](https://github.com/TanbirRamim/open-source-radar/actions/workflows/ci.yml)
@@ -20,8 +20,8 @@ Bilo je korisno? Zvezdica pomaže drugim početnicima da pronađu radar.
 
 </div>
 
-[![Veb-sajt Open Source Radar: polje za pretragu, filteri po jeziku, temi i nivou i lista otvorenih problema za početnike sa pravilima projekta kao što su CLA ili navođenje upotrebe AI-ja](docs/img/site.jpg)](https://tanbirramim.github.io/open-source-radar/)
+[![Veb-sajt Open Source Radar: polje za pretragu, filteri po jeziku, temi i nivou i lista otvorenih issue-a za početnike sa pravilima projekta kao što su CLA ili navođenje upotrebe AI-ja](docs/img/site.jpg)](https://tanbirramim.github.io/open-source-radar/)
 
-Prvi put ste ovde? Počnite od [centra za početnike](https://tanbirramim.github.io/open-source-radar/beginner/). Zanima vas koliko problema za početnike zapravo ostaje slobodno? Pogledajte [stranicu sa statistikom](https://tanbirramim.github.io/open-source-radar/stats/).
+Prvi put si ovde? Počni od [centra za početnike](https://tanbirramim.github.io/open-source-radar/beginner/). Zanima te koliko issue-a za početnike zaista ostaje slobodno? Pogledaj [stranicu sa statistikom](https://tanbirramim.github.io/open-source-radar/stats/).
 
-Ovo je prevod početnog dela README datoteke. Za ceo sadržaj pročitajte [README na engleskom](README.md).
+Ovo je prevod početnog dela README datoteke. Za ceo sadržaj pročitaj [README na engleskom](README.md).
