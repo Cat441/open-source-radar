@@ -3179,15 +3179,27 @@ class SitemapTests(unittest.TestCase):
     def test_writes_llms_txt_with_pages_and_data_url(self):
         with tempfile.TemporaryDirectory() as tmp, patch.object(radar, "ROOT", Path(tmp)):
             radar.render_llms_txt(
-                {"python": "Python", "cpp": "C++"}, {"web": "Web development"}, 120, 40, "2026-12-13T08:30:00Z"
+                {"python": "Python", "cpp": "C++"},
+                {"web": "Web development"},
+                120,
+                40,
+                "2026-12-13T08:30:00Z",
+                language_counts={"python": 42, "cpp": 1},
+                topic_counts={"web": 15},
             )
             text = (Path(tmp) / "site" / "llms.txt").read_text(encoding="utf-8")
         self.assertTrue(text.startswith("# Open Source Radar\n\n> "))
         self.assertIn("Last updated 2026-12-13 08:30 UTC: 120 open issues from 40 projects.", text)
         self.assertIn("https://tanbirramim.github.io/open-source-radar/data/issues.json", text)
-        self.assertIn("- [C++](https://tanbirramim.github.io/open-source-radar/beginner/cpp/)", text)
+        self.assertIn("- [C++](https://tanbirramim.github.io/open-source-radar/beginner/cpp/): 1 beginner issue", text)
+        self.assertIn(
+            "- [Python](https://tanbirramim.github.io/open-source-radar/beginner/python/): 42 beginner issues", text
+        )
         self.assertLess(text.index("[C++]"), text.index("[Python]"))
-        self.assertIn("- [Web development](https://tanbirramim.github.io/open-source-radar/beginner/topic/web/)", text)
+        self.assertIn(
+            "- [Web development](https://tanbirramim.github.io/open-source-radar/beginner/topic/web/): 15 beginner issues",
+            text,
+        )
         self.assertIn("unclaimed only if nobody is assigned", text)
 
     def test_llms_txt_skips_empty_page_sections(self):

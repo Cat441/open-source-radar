@@ -1385,13 +1385,26 @@ def render(config: dict[str, Any]) -> None:
         stats=stats,
         stats_months=stats_months,
     )
+    language_pages = {slug: language for language, slug in languages.items() if slug in page_slugs}
+    topic_pages = {slug: config["topics"][slug]["title"] for slug in topic_page_slugs}
+    beginner = [issue for issue in issues if issue["level"] == "beginner"]
+    language_counts = {
+        slug: sum(repositories[i["repo"]]["language"] == name for i in beginner)
+        for slug, name in language_pages.items()
+    }
+    topic_counts = {
+        slug: sum(slug in repositories[i["repo"]]["buckets"] for i in beginner)
+        for slug in topic_pages
+    }
     render_llms_txt(
-        {slug: language for language, slug in languages.items() if slug in page_slugs},
-        {slug: config["topics"][slug]["title"] for slug in topic_page_slugs},
+        language_pages,
+        topic_pages,
         len(issues),
         len(repositories),
         generated_at,
         stats=stats,
+        language_counts=language_counts,
+        topic_counts=topic_counts,
     )
     log(f"rendered {len(language_rows)} language pages and {len(topic_rows)} topic pages")
 
@@ -2424,6 +2437,8 @@ def render_llms_txt(
     generated_at: str,
     *,
     stats: bool = False,
+    language_counts: dict[str, int] | None = None,
+    topic_counts: dict[str, int] | None = None,
 ) -> None:
     """Write site/llms.txt: a short markdown summary that AI assistants and crawlers can read and cite.
 
@@ -2463,16 +2478,30 @@ def render_llms_txt(
     ]
     if stats:
         lines.append(f"- [stats.json]({SITE_URL}stats/stats.json): the numbers behind the stats page")
+    def format_page_link(href: str, label: str, count: int | None) -> str:
+        if count is None:
+            return f"- [{label}]({href})"
+        noun = "beginner issue" if count == 1 else "beginner issues"
+        return f"- [{label}]({href}): {count} {noun}"
+
     if language_pages:
         lines += ["", "## Beginner issues by language", ""]
         lines += [
-            f"- [{name}]({SITE_URL}beginner/{slug}/)"
+            format_page_link(
+                f"{SITE_URL}beginner/{slug}/",
+                name,
+                language_counts.get(slug) if language_counts is not None else None,
+            )
             for slug, name in sorted(language_pages.items(), key=lambda item: item[1].lower())
         ]
     if topic_pages:
         lines += ["", "## Beginner issues by topic", ""]
         lines += [
-            f"- [{title}]({SITE_URL}beginner/topic/{slug}/)"
+            format_page_link(
+                f"{SITE_URL}beginner/topic/{slug}/",
+                title,
+                topic_counts.get(slug) if topic_counts is not None else None,
+            )
             for slug, title in sorted(topic_pages.items(), key=lambda item: item[1].lower())
         ]
     path = ROOT / "site" / "llms.txt"
