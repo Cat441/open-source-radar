@@ -67,12 +67,12 @@ gh auth setup-git      # מאפשר ל-git לדחוף דרך HTTPS באמצעו�
 
 ## כלי שפה (Toolchains)
 
-התקינו את כלי הפיתוח של הפרויקט שתבחרו, בגרסה שהפרויקט מבקש (חפשו קבצים כמו `.nvmrc`, `.python-version`, `rust-toolchain.toml`, `go.mod`, `.tool-versions`). [המדריכים המהירים לשפות](../languages/README.md) מרכזים את הפקודות המקובלות לכל שפה.
+התקינו את כלי הפיתוח של הפרויקט שתבחרו, בגרסה שהפרויקט מבקש (חפשו קבצים כמו `.nvmrc`, `.python-version`, `rust-toolchain.toml`, `go.mod`, `.tool-versions`). [המדריכים המהירים לשפות](../../languages/README.md) מרכזים את הפקודות המקובלות לכל שפה.
 
 מנהלי גרסאות הופכים את זה לפשוט:
 
 - **מספר שפות:** [mise](https://mise.jdx.dev) או [asdf](https://asdf-vm.com)
-- **Node.js:** [fnm](https://github.com/Schniz/fnm) או nvm. ראו את [המדריך המהיר ל-JavaScript](../languages/javascript.md#setup) להגדרת pnpm, Yarn ו-Corepack.
+- **Node.js:** [fnm](https://github.com/Schniz/fnm) או nvm. ראו את [המדריך המהיר ל-JavaScript](../../languages/javascript.md#setup) להגדרת pnpm, Yarn ו-Corepack.
 - **Python:** [uv](https://docs.astral.sh/uv/) (`uv python install 3.12`)
 - **Rust:** [rustup](https://rustup.rs)
 - **Go:** המתקין הרשמי, או מנהל החבילות שלכם; Go מוריד בעצמו גרסאות toolchain חדשות יותר כש-`go.mod` דורש אחת
