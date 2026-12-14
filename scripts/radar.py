@@ -1366,9 +1366,11 @@ def render(config: dict[str, Any]) -> None:
         {slug: config["topics"][slug]["title"] for slug in feed_topic_slugs}, repositories, issues, generated_at
     )
     gsoc_count = render_gsoc_page(config.get("gsoc", {}).get("owners", []), issues, generated_at, repositories)
+    language_pages = {slug: language for language, slug in languages.items() if slug in page_slugs}
+    topic_pages = {slug: config["topics"][slug]["title"] for slug in topic_page_slugs}
     render_beginner_hub(
-        {slug: language for language, slug in languages.items() if slug in page_slugs},
-        {slug: config["topics"][slug]["title"] for slug in topic_page_slugs},
+        language_pages,
+        topic_pages,
         repositories,
         issues,
         generated_at,
@@ -1385,17 +1387,7 @@ def render(config: dict[str, Any]) -> None:
         stats=stats,
         stats_months=stats_months,
     )
-    language_pages = {slug: language for language, slug in languages.items() if slug in page_slugs}
-    topic_pages = {slug: config["topics"][slug]["title"] for slug in topic_page_slugs}
-    beginner = [issue for issue in issues if issue["level"] == "beginner"]
-    language_counts = {
-        slug: sum(repositories[i["repo"]]["language"] == name for i in beginner)
-        for slug, name in language_pages.items()
-    }
-    topic_counts = {
-        slug: sum(slug in repositories[i["repo"]]["buckets"] for i in beginner)
-        for slug in topic_pages
-    }
+    language_counts, topic_counts = beginner_page_counts(language_pages, topic_pages, repositories, issues)
     render_llms_txt(
         language_pages,
         topic_pages,
@@ -1846,6 +1838,21 @@ def section_heading(anchor: str, text: str) -> str:
     return f'    <h2 id="{anchor}">{html.escape(text)} {link}</h2>'
 
 
+def beginner_page_counts(
+    languages: dict[str, str], topics: dict[str, str], repositories: dict[str, Any], issues: list[dict[str, Any]]
+) -> tuple[dict[str, int], dict[str, int]]:
+    """Count beginner issues per language page slug and per topic page slug.
+
+    The beginner hub and llms.txt both show these numbers, so they share one count and never disagree.
+    """
+    beginner = [issue for issue in issues if issue["level"] == "beginner" and issue["repo"] in repositories]
+    language_counts = {
+        slug: sum(repositories[i["repo"]]["language"] == name for i in beginner) for slug, name in languages.items()
+    }
+    topic_counts = {slug: sum(slug in repositories[i["repo"]]["buckets"] for i in beginner) for slug in topics}
+    return language_counts, topic_counts
+
+
 def render_beginner_hub(
     languages: dict[str, str],
     topics: dict[str, str],
@@ -1871,12 +1878,13 @@ def render_beginner_hub(
             for href, label, count in entries
         ]
 
+    language_counts, topic_counts = beginner_page_counts(languages, topics, repositories, issues)
     language_entries = [
-        (f"{slug}/", name, sum(repositories[i["repo"]]["language"] == name for i in beginner))
+        (f"{slug}/", name, language_counts[slug])
         for slug, name in sorted(languages.items(), key=lambda kv: kv[1].lower())
     ]
     topic_entries = [
-        (f"topic/{slug}/", title, sum(slug in repositories[i["repo"]]["buckets"] for i in beginner))
+        (f"topic/{slug}/", title, topic_counts[slug])
         for slug, title in sorted(topics.items(), key=lambda kv: kv[1].lower())
     ]
     url = f"{SITE_URL}beginner/"
@@ -2478,6 +2486,7 @@ def render_llms_txt(
     ]
     if stats:
         lines.append(f"- [stats.json]({SITE_URL}stats/stats.json): the numbers behind the stats page")
+
     def format_page_link(href: str, label: str, count: int | None) -> str:
         if count is None:
             return f"- [{label}]({href})"

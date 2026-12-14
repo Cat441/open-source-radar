@@ -3197,10 +3197,47 @@ class SitemapTests(unittest.TestCase):
         )
         self.assertLess(text.index("[C++]"), text.index("[Python]"))
         self.assertIn(
-            "- [Web development](https://tanbirramim.github.io/open-source-radar/beginner/topic/web/): 15 beginner issues",
+            "- [Web development](https://tanbirramim.github.io/open-source-radar/beginner/topic/web/)"
+            ": 15 beginner issues",
             text,
         )
         self.assertIn("unclaimed only if nobody is assigned", text)
+
+    def test_beginner_page_counts_skip_help_wanted_and_unknown_repos(self):
+        repositories = {"a/b": {"language": "Go", "buckets": ["web"]}, "c/d": {"language": "Rust", "buckets": []}}
+        issues = [
+            {"repo": "a/b", "level": "beginner"},
+            {"repo": "a/b", "level": "beginner"},
+            {"repo": "a/b", "level": "help-wanted"},
+            {"repo": "c/d", "level": "beginner"},
+            {"repo": "gone/repo", "level": "beginner"},
+        ]
+        languages, topics = radar.beginner_page_counts(
+            {"go": "Go", "rust": "Rust"}, {"web": "Web development"}, repositories, issues
+        )
+        self.assertEqual(languages, {"go": 2, "rust": 1})
+        self.assertEqual(topics, {"web": 2})
+
+    def test_llms_txt_counts_match_the_beginner_hub(self):
+        repositories = {"a/b": {"language": "Go", "buckets": ["web"]}}
+        issues = [{"repo": "a/b", "level": "beginner"}] * 3 + [{"repo": "a/b", "level": "help-wanted"}]
+        with tempfile.TemporaryDirectory() as tmp, patch.object(radar, "ROOT", Path(tmp)):
+            radar.render_beginner_hub({"go": "Go"}, {"web": "Web"}, repositories, issues, "2026-12-13T08:30:00Z")
+            languages, topics = radar.beginner_page_counts({"go": "Go"}, {"web": "Web"}, repositories, issues)
+            radar.render_llms_txt(
+                {"go": "Go"},
+                {"web": "Web"},
+                len(issues),
+                1,
+                "2026-12-13T08:30:00Z",
+                language_counts=languages,
+                topic_counts=topics,
+            )
+            hub = (Path(tmp) / "site" / "beginner" / "index.html").read_text(encoding="utf-8")
+            text = (Path(tmp) / "site" / "llms.txt").read_text(encoding="utf-8")
+        self.assertIn('Go <span class="muted">3 issues</span>', hub)
+        self.assertIn("beginner/go/): 3 beginner issues", text)
+        self.assertIn("beginner/topic/web/): 3 beginner issues", text)
 
     def test_llms_txt_skips_empty_page_sections(self):
         with tempfile.TemporaryDirectory() as tmp, patch.object(radar, "ROOT", Path(tmp)):
