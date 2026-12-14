@@ -83,10 +83,10 @@ Kilka projektów prosi o dołączenie oświadczenia w pull requeście, na przyk�
 
 ## Lista kontrolna
 
-- [ ] Przeczytałem przewodnik współtworzenia, szablon PR oraz politykę AI lub instrukcje dla agentów.
+- [ ] Przeczytałem/przeczytałam przewodnik współtworzenia, szablon PR oraz politykę AI lub instrukcje dla agentów.
 - [ ] Wiem, czy wymagane jest CLA lub podpis DCO.
 - [ ] Znam konwencje wiadomości commitów i tytułów PR w projekcie.
-- [ ] Sprawdziłem `.github/workflows/` pod kątem automatyzacji, która mogłaby zamknąć mój PR.
+- [ ] Sprawdziłem/sprawdziłam `.github/workflows/` pod kątem automatyzacji, która mogłaby zamknąć mój PR.
 - [ ] Jeśli pomagało mi AI, wiem czy i jak muszę to ujawnić.
 
 Dalej: [Rozmowy z opiekunami projektu](../07-communication.md)
