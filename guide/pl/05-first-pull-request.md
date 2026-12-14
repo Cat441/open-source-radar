@@ -37,7 +37,7 @@ Nazywaj branche od wprowadzanej zmiany, np. `fix-empty-username` albo `docs-inst
 
 ## 3. Zbuduj projekt i uruchom testy przed zmianami
 
-Postępuj zgodnie z plikiem `CONTRIBUTING.md` lub `DEVELOPMENT.md` projektu. [Szybkie starty dla języków](../languages/README.md) pokazują typowe polecenia. Najpierw uruchom testy na niezmienionym kodzie:
+Postępuj zgodnie z plikiem `CONTRIBUTING.md` lub `DEVELOPMENT.md` projektu. [Szybkie starty dla języków](../../languages/README.md) pokazują typowe polecenia. Najpierw uruchom testy na niezmienionym kodzie:
 
 - Jeśli przechodzą, masz działający punkt odniesienia.
 - Jeśli niektóre już nie przechodzą, zanotuj które. To nie są Twoje błędy i warto o nich wspomnieć w PR, jeśli mają znaczenie.
@@ -129,8 +129,8 @@ To sprawdza się tylko przy małych zmianach tekstu. Wszystko, co wymaga budowan
 ## Lista kontrolna
 
 - [ ] Branch utworzony z najnowszego domyślnego brancha upstream.
-- [ ] Testy przeszły przed moją zmianą (albo zanotowałem istniejące błędy).
-- [ ] Odtworzyłem błąd i napisałem test, który nie przechodził przed poprawką.
+- [ ] Testy przeszły przed moją zmianą (albo zanotowałem/zanotowałam istniejące błędy).
+- [ ] Odtworzyłem/odtworzyłam błąd i napisałem/napisałam test, który nie przechodził przed poprawką.
 - [ ] Diff zawiera tylko zmiany potrzebne do tego zgłoszenia.
 - [ ] Testy, formatter i linter przechodzą lokalnie.
 - [ ] Wiadomość commita jest zgodna z konwencją projektu i odwołuje się do zgłoszenia.
